@@ -64,6 +64,11 @@
     padding: 12px; display: flex; gap: 12px; align-items: flex-start;
   }
   li.taken { opacity: 0.62; }
+  /* Обложка желания — квадрат слева, как в приложении. Файла нет — картинка убирается целиком. */
+  .cover {
+    width: 72px; height: 72px; flex: none; border-radius: 10px; object-fit: cover;
+    background: var(--line);
+  }
   /* Желание, ссылкой на которое поделились: первым и с рамкой. */
   li.focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
   .body { flex: 1; min-width: 0; }
@@ -137,6 +142,11 @@ const FIREBASE = {
   appId: "1:963328153415:web:23d0b0b4d91383d1501e62",
 };
 const SDK = "https://www.gstatic.com/firebasejs/10.12.2";
+// Обложки желаний — файлы хранилища Firebase в папке списка (WishlistCovers в TodoKit). Смотреть их
+// может кто угодно, у кого есть ссылка (Firebase/storage.rules), поэтому грузятся без входа.
+const COVERS = "https://firebasestorage.googleapis.com/v0/b/listok-584f2.firebasestorage.app/o/";
+// Та же проверка имени, что в приложении и в правилах: в адрес попадает только имя обложки.
+const coverName = (n) => (typeof n === "string" && /^[A-Za-z0-9-]{1,64}\.jpg$/.test(n) ? n : null);
 
 const $ = (id) => document.getElementById(id);
 const escape = (s) => String(s).replace(/[&<>"']/g, (c) =>
@@ -336,6 +346,7 @@ let me = null;                // анонимный uid гостя
 let api = null;               // Firestore: ссылки и функции записи
 let opened = null;            // желание, у которого открыта строка «Ваше имя»
 let focus = null;             // желание из ссылки «#токен/id» — показываем первым
+let token = null;             // токен списка из ссылки: папка его обложек
 
 function toast(text) { $("toast").textContent = text || ""; }
 
@@ -398,9 +409,13 @@ function render() {
     // Все позиции шкалы всегда, пустые — бледнее: «★★» без них не сказало бы, из скольких.
     const filled = Math.max(1, Math.min(scale, item.stars || 1));
     const stars = "★".repeat(filled) + `<span class="off">${"★".repeat(scale - filled)}</span>`;
+    const name = token && coverName(item.image);
+    const cover = name
+      ? `<img class="cover" src="${COVERS}${encodeURIComponent(`wishlists/${token}/${name}`)}?alt=media" alt="" loading="lazy" decoding="async">`
+      : "";
     const r = reservations[String(item.id)];
     const taken = r && r.guest !== me ? " taken" : "";
-    return `<li class="${taken}${isFocus(item) ? " focus" : ""}"><div class="body">
+    return `<li class="${taken}${isFocus(item) ? " focus" : ""}">${cover}<div class="body">
       <div class="row"><span class="title">${escape(item.title)}</span>${price}</div>
       <div class="stars" title="${escape(L.stars)}">${stars}</div>${shop}
       ${actions(item)}
@@ -417,6 +432,11 @@ function render() {
     }
   }
 }
+
+// Обложки ещё нет (догружается) или её убрали — квадрат не остаётся пустым, картинка уходит.
+$("items").addEventListener("error", (event) => {
+  if (event.target.tagName === "IMG") event.target.remove();
+}, true);
 
 // ---------- Действия гостя ----------
 
@@ -459,7 +479,8 @@ async function load() {
   }
 
   // «#токен» — весь список, «#токен/id» — ссылка на одно желание в нём.
-  const [token, wish] = location.hash.slice(1).split("/");
+  const [hashToken, wish] = location.hash.slice(1).split("/");
+  token = hashToken;
   focus = wish ? wish.toUpperCase() : null;
   if (!/^[a-hj-km-np-z2-9]{22}$/.test(token)) return fail(L.broken);
 
@@ -498,6 +519,9 @@ async function load() {
 }
 
 load();
+// Ссылка на другой список (или задачу) в той же вкладке меняет только часть после «#»: браузер
+// страницу не перезагружает, и без этого на экране оставались прежние данные.
+window.addEventListener("hashchange", () => location.reload());
 </script>
 </body>
 </html>

@@ -29,7 +29,7 @@
 <div class="wrap">
   <div class="eyebrow">Листок · задачи и заметки</div>
   <h1>Конфиденциальность</h1>
-  <p class="lead">Обновлено 14 октября 2026 года.</p>
+  <p class="lead">Обновлено 15 ноября 2026 года.</p>
 
   <div class="card"><strong>Коротко: мы не собираем данные о вас.</strong> В приложении нет аккаунта, рекламы,
   аналитики и трекеров. Всё, что вы записываете, хранится на ваших устройствах и в вашем личном iCloud. На наш
@@ -58,11 +58,12 @@
     <li>Если вы делегируете задачу, она передаётся внутри самой ссылки, а копия задачи и её статус («взята»,
     «выполнена») хранятся в Google Firebase (база Firestore в Европе, Франкфурт). Так вы узнаёте, что задачу
     сделали. Имя, которым вы назвали получателя, видно только вам. Получатель отмечает статус в приложении или на
-    странице flashxx2.github.io.</li>
+    странице getlistok.web.app (у ссылок из прежних версий — flashxx2.github.io).</li>
     <li>Если вы делитесь вишлистом ссылкой, в Firebase хранится список желаний (название, цена, ссылка на товар,
-    дата события — без фото и заметок), а гости отмечают там, что дарят. Имя гостя необязательно и видно только
+    обложка, дата события — без заметок), а гости отмечают там, что дарят. Обложка — уменьшенная копия картинки
+    желания, она лежит в хранилище Firebase в США; её, как и весь список, видит любой, у кого есть ссылка. Имя гостя необязательно и видно только
     другим гостям; вы видите лишь, сколько желаний забронировано, пока сами не откроете брони. Закрыли ссылку —
-    список и брони удаляются.</li>
+    список, брони и обложки удаляются; обложку убранного из списка желания — тоже.</li>
     <li>Для этого приложение и страницы входят в Firebase анонимно: без имени, почты и пароля — только случайный
     номер устройства. Для уведомлений «задачу выполнили» Firebase хранит токен уведомлений устройства и язык.</li>
     <li>Синхронизация обменивается данными только с вашим iCloud, через серверы Apple.</li>
@@ -91,7 +92,7 @@
 
   <div class="eyebrow">Leaflet · tasks and notes</div>
   <h1>Privacy</h1>
-  <p class="lead">Updated October 14, 2026.</p>
+  <p class="lead">Updated November 15, 2026.</p>
   <div class="card"><strong>In short: we collect no data about you.</strong> The app has no account, no ads, no
   analytics and no trackers. Everything you write stays on your devices and in your personal iCloud. Our server only
   receives what you share by link yourself: a delegated task or a wish list.</div>
@@ -114,11 +115,12 @@
     <li>When you delegate a task, it travels inside the link, and a copy of the task with its status (“taken”,
     “done”) is kept in Google Firebase (a Firestore database in Frankfurt, Europe), so you learn when it is done.
     The name you gave the recipient is visible only to you. The recipient updates the status in the app or on the
-    flashxx2.github.io page.</li>
-    <li>When you share a wish list by link, Firebase keeps the list (title, price, product link, event date — no
-    photos or notes), and guests mark there what they are giving. A guest's name is optional and visible only to other
+    getlistok.web.app page (flashxx2.github.io for links from earlier versions).</li>
+    <li>When you share a wish list by link, Firebase keeps the list (title, price, product link, cover image, event
+    date — no notes), and guests mark there what they are giving. The cover is a smaller copy of the wish's picture,
+    kept in Firebase storage in the USA; like the whole list, anyone with the link can see it. A guest's name is optional and visible only to other
     guests; you only see how many wishes are reserved, unless you reveal reservations yourself. Closing the link
-    deletes the list and its reservations.</li>
+    deletes the list, its reservations and covers; removing a wish from the list deletes its cover too.</li>
     <li>For this the app and the pages sign in to Firebase anonymously: no name, email or password — just a random
     device number. For “your task is done” notifications Firebase keeps the device's notification token and language.</li>
     <li>Sync exchanges data only with your own iCloud, through Apple's servers.</li>
